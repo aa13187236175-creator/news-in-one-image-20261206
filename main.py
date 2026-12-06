@@ -359,13 +359,18 @@ def build():
            fill=RULE, width=s(1))
     yy = draw_text_block(d, bx + 12, by + 44,
                          "UK spy chief: 600,000+ Russian troops killed in Ukraine.",
-                         f(SERIF_B, 15), INK, cw - 24, leading=19)
-    d.text((s(bx + 12), s(yy + 4)), "UK INTELLIGENCE  ·  6 DEC 2026",
+                         f(SERIF_B, 14), INK, cw - 24, leading=18)
+    d.text((s(bx + 12), s(yy + 3)), "UK INTELLIGENCE  ·  6 DEC 2026",
            font=f(SANS_B, 11), fill=MUTED)
-    yy = draw_text_block(d, bx + 12, yy + 28,
+    yy = draw_text_block(d, bx + 12, yy + 18,
                          "Trump names Mike Waltz as press secretary from 1 January.",
-                         f(SERIF_B, 15), INK, cw - 24, leading=19)
-    d.text((s(bx + 12), s(yy + 4)), "WHITE HOUSE  ·  6 DEC 2026",
+                         f(SERIF_B, 14), INK, cw - 24, leading=18)
+    d.text((s(bx + 12), s(yy + 3)), "WHITE HOUSE  ·  6 DEC 2026",
+           font=f(SANS_B, 11), fill=MUTED)
+    yy = draw_text_block(d, bx + 12, yy + 18,
+                         "Henna recognised by UNESCO as Intangible Cultural Heritage.",
+                         f(SERIF_B, 14), INK, cw - 24, leading=18)
+    d.text((s(bx + 12), s(yy + 3)), "UNESCO  ·  6 DEC 2026",
            font=f(SANS_B, 11), fill=MUTED)
 
     # ---- footer
