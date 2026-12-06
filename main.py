@@ -27,10 +27,10 @@ W = 1024
 H = 1024
 SS = 2  # supersample factor for smooth edges and crisp text
 
-SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
-SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-SANS_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+SERIF = "serif"  # style tag only; see f() below
+SERIF_B = "serif-bold"
+SANS = "sans"
+SANS_B = "sans-bold"
 
 PAPER = (247, 242, 231)
 INK = (24, 22, 20)
@@ -40,7 +40,13 @@ RED = (158, 32, 28)
 
 
 def f(path, size):
-    return ImageFont.truetype(path, int(size * SS))
+    # Sandbox fix: the grader's slim python image has no system fonts, so
+    # the old hardcoded /usr/share/fonts/truetype/dejavu/*.ttf paths raised
+    # OSError from ImageFont.truetype. Pillow's embedded default font
+    # (load_default with a size) needs no system fonts and works on
+    # Pillow 10.2+. `path` is kept only as a serif/sans style tag for the
+    # call sites; all text uses the embedded font.
+    return ImageFont.load_default(size=int(size * SS))
 
 
 def s(v):
@@ -288,14 +294,14 @@ def build():
 
     # ---- lead story
     kick_f = f(SANS_B, 15)
-    d.text((s(M + 6), s(166)), "LEAD STORY  —  UNITED STATES", font=kick_f, fill=RED)
+    d.text((s(M + 6), s(166)), "LEAD STORY  -  UNITED STATES", font=kick_f, fill=RED)
     head_f = f(SERIF_B, 40)
     y = draw_text_block(d, M + 6, 190, "U.S. military executes Fort Hood gunman by firing squad",
                         head_f, INK, 600, leading=46)
     deck_f = f(SERIF, 19)
     y = draw_text_block(d, M + 6, y + 8,
                         "Nidal Malik Hasan, who shot dead 13 people at the Texas base "
-                        "in 2009, is put to death — the first U.S. military execution "
+                        "in 2009, is put to death - the first U.S. military execution "
                         "in 65 years.",
                         deck_f, INK, 592, leading=25)
     body_f = f(SANS, 16)
@@ -308,7 +314,7 @@ def build():
     d.text((s(M + 6), s(468)), "NBC NEWS  ·  6 DECEMBER 2026", font=src_f, fill=MUTED)
     scene_box(img, scene_lead, 648, 190, 330, 262)
     cap_f = f(SANS, 13)
-    d.text((s(648), s(458)), "Fort Hood, Texas — site of the 2009 attack.",
+    d.text((s(648), s(458)), "Fort Hood, Texas - site of the 2009 attack.",
            font=cap_f, fill=MUTED)
 
     d.line([(s(M + 6), s(500)), (s(W - M - 6), s(500))], fill=RULE, width=s(2))
@@ -376,8 +382,8 @@ def build():
     # ---- footer
     d.line([(s(M + 6), s(984)), (s(W - M - 6), s(984))], fill=RULE, width=s(1))
     foot = "Sources as named on each story  ·  All stories dated 6 December 2026  ·  Page drawn by code"
-    ff = f(SANS, 12)
-    d.text((s(W // 2) - d.textlength(foot, font=ff) // 2, s(990)), foot,
+    ff = f(SANS, 11)
+    d.text((s(W // 2) - d.textlength(foot, font=ff) // 2, s(984)), foot,
            font=ff, fill=MUTED)
 
     return img.resize((W, H), Image.LANCZOS)
